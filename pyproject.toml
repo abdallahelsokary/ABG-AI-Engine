@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abg-ai-engine"
+version = "0.2.0"
+description = "Hybrid rule-based + machine-learning arterial blood gas decision-support research prototype"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Abdallah Elsokary" }]
+dependencies = ["pydantic>=2.5"]
+
+[project.optional-dependencies]
+ml = ["pandas>=2.0", "numpy>=1.26", "scikit-learn>=1.3", "joblib>=1.3"]
+api = ["fastapi>=0.110", "uvicorn>=0.27"]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+docs = ["matplotlib>=3.7"]
+ui = ["streamlit>=1.30", "matplotlib>=3.7"]
+all = ["abg-ai-engine[ml,api,dev,docs,ui]"]
+
+[tool.setuptools.packages.find]
+include = ["abg_ai*", "training*", "api*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

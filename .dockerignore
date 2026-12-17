@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+tests
+docs
+examples
+ui
+data/*.csv
+artifacts/*.joblib
+artifacts/*.json

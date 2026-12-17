@@ -1,0 +1,46 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  full:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e ".[ml,api,dev,ui]"
+      - run: python -m pytest -q
+
+  core-only:
+    name: Rule engine with minimal dependencies (no ML, no API)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pydantic pytest
+      - run: python -m pytest -q tests/test_engine.py tests/test_validation.py tests/test_hybrid.py
+
+  no-patient-data:
+    name: Guard against committed data or models
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if CSV (other than template), joblib or pickle files are tracked
+        run: |
+          bad=$(git ls-files | grep -E '\.(joblib|pkl|pickle)$|\.csv$' | grep -v '^data/abg_training_template.csv$' || true)
+          if [ -n "$bad" ]; then echo "Forbidden files tracked:"; echo "$bad"; exit 1; fi
