@@ -1,0 +1,75 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+rootdir: /home/claude/ABG-AI-Engine-v0.2
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 59 items
+
+tests/test_api.py::test_health PASSED                                    [  1%]
+tests/test_api.py::test_model_info_without_model PASSED                  [  3%]
+tests/test_api.py::test_analyze_rule_based_only PASSED                   [  5%]
+tests/test_api.py::test_predict_503_without_model PASSED                 [  6%]
+tests/test_api.py::test_validation_error_is_structured_and_does_not_echo_values PASSED [  8%]
+tests/test_api.py::test_unknown_and_missing_fields_rejected PASSED       [ 10%]
+tests/test_api.py::test_docs_available PASSED                            [ 11%]
+tests/test_engine.py::test_normal PASSED                                 [ 13%]
+tests/test_engine.py::test_metabolic_acidosis_with_appropriate_compensation PASSED [ 15%]
+tests/test_engine.py::test_metabolic_alkalosis PASSED                    [ 16%]
+tests/test_engine.py::test_respiratory_acidosis_acute_and_chronic PASSED [ 18%]
+tests/test_engine.py::test_respiratory_alkalosis_acute PASSED            [ 20%]
+tests/test_engine.py::test_compensated_pattern_normal_ph_is_indeterminate_not_normal PASSED [ 22%]
+tests/test_engine.py::test_mixed_acidosis_by_thresholds PASSED           [ 23%]
+tests/test_engine.py::test_mixed_alkalosis_by_thresholds PASSED          [ 25%]
+tests/test_engine.py::test_mixed_warning_metabolic_acidosis_plus_respiratory_acidosis_via_winters PASSED [ 27%]
+tests/test_engine.py::test_mixed_warning_metabolic_acidosis_plus_respiratory_alkalosis PASSED [ 28%]
+tests/test_engine.py::test_mixed_haggma_metabolic_alkalosis_from_high_ag_and_normal_hco3 PASSED [ 30%]
+tests/test_engine.py::test_winters_formula PASSED                        [ 32%]
+tests/test_engine.py::test_anion_gap_corrected_gap_and_delta_ratio PASSED [ 33%]
+tests/test_engine.py::test_delta_ratio_low_means_mixed_gap_and_nongap PASSED [ 35%]
+tests/test_engine.py::test_nagma_pattern PASSED                          [ 37%]
+tests/test_engine.py::test_pf_ratio PASSED                               [ 38%]
+tests/test_engine.py::test_pao2_without_fio2_does_not_assume_room_air PASSED [ 40%]
+tests/test_engine.py::test_missing_optional_values_are_reported_and_safe PASSED [ 42%]
+tests/test_engine.py::test_lactate_and_potassium_warnings PASSED         [ 44%]
+tests/test_engine.py::test_inconsistent_inputs_flagged PASSED            [ 45%]
+tests/test_engine.py::test_confirmed_vs_possible_distinction PASSED      [ 47%]
+tests/test_hybrid.py::test_ml_unavailable_runs_rules_only PASSED         [ 49%]
+tests/test_hybrid.py::test_load_without_artifacts_degrades_gracefully PASSED [ 50%]
+tests/test_hybrid.py::test_agreement PASSED                              [ 52%]
+tests/test_hybrid.py::test_disagreement_is_reported_and_rules_stay_primary PASSED [ 54%]
+tests/test_hybrid.py::test_ml_normal_never_overrides_critical_warning PASSED [ 55%]
+tests/test_hybrid.py::test_low_score_and_imputation_checks PASSED        [ 57%]
+tests/test_hybrid.py::test_predictor_exception_falls_back PASSED         [ 59%]
+tests/test_training.py::test_template_is_header_only_and_has_correct_columns PASSED [ 61%]
+tests/test_training.py::test_no_dataset_gives_clear_message PASSED       [ 62%]
+tests/test_training.py::test_validation_catches_invalid_labels_missing_and_range PASSED [ 64%]
+tests/test_training.py::test_validation_class_distribution_and_small_data PASSED [ 66%]
+tests/test_training.py::test_grouped_split_has_no_patient_leakage PASSED [ 67%]
+tests/test_training.py::test_train_predict_roundtrip_and_hybrid PASSED   [ 69%]
+tests/test_training.py::test_tampered_model_refused PASSED               [ 71%]
+tests/test_training.py::test_train_rejects_invalid_dataset PASSED        [ 72%]
+tests/test_ui.py::test_streamlit_app_runs_without_exception PASSED       [ 74%]
+tests/test_ui.py::test_streamlit_app_handles_invalid_input PASSED        [ 76%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad0] PASSED [ 77%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad1] PASSED [ 79%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad2] PASSED [ 81%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad3] PASSED [ 83%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad4] PASSED [ 84%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad5] PASSED [ 86%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad6] PASSED [ 88%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad7] PASSED [ 89%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad8] PASSED [ 91%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad9] PASSED [ 93%]
+tests/test_validation.py::test_invalid_physiological_values_rejected[bad10] PASSED [ 94%]
+tests/test_validation.py::test_required_fields_and_unknown_fields PASSED [ 96%]
+tests/test_validation.py::test_henderson_hasselbalch PASSED              [ 98%]
+tests/test_validation.py::test_valid_boundaries_accepted PASSED          [100%]
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 59 passed, 1 warning in 4.68s =========================
