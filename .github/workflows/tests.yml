@@ -15,7 +15,7 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.11", "3.12"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -28,7 +28,7 @@ jobs:
     name: Rule engine with minimal dependencies (no ML, no API)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -39,7 +39,7 @@ jobs:
     name: Guard against committed data or models
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fail if CSV (other than template), joblib or pickle files are tracked
         run: |
           bad=$(git ls-files | grep -E '\.(joblib|pkl|pickle)$|\.csv$' | grep -v '^data/abg_training_template.csv$' || true)
